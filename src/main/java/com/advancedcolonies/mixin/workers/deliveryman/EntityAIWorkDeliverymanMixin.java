@@ -1,6 +1,8 @@
 package com.advancedcolonies.mixin.workers.deliveryman;
 
+import com.advancedcolonies.buildings.warehouse.MultiWarehouseLogisticsHelper;
 import com.advancedcolonies.workers.deliveryman.DeliverymanLogisticsOptimizer;
+import com.minecolonies.api.colony.buildings.workerbuildings.IWareHouse;
 import com.minecolonies.api.entity.ai.statemachine.states.IAIState;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingDeliveryman;
 import com.minecolonies.core.colony.jobs.JobDeliveryman;
@@ -16,7 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Thin Mixin hook on {@link EntityAIWorkDeliveryman} delegating parallel delivery
- * batching and consecutive hut pickup chaining to {@link DeliverymanLogisticsOptimizer}.
+ * batching, consecutive hut pickup chaining, immediate multi-warehouse auto-assignment,
+ * and overflow dump warehouse selection to {@link DeliverymanLogisticsOptimizer}.
  */
 @Mixin(value = EntityAIWorkDeliveryman.class, remap = false)
 public abstract class EntityAIWorkDeliverymanMixin
@@ -28,6 +31,28 @@ public abstract class EntityAIWorkDeliverymanMixin
 
     @Shadow(remap = false)
     protected abstract boolean cannotHoldMoreItems();
+
+    @Inject(method = "getAndCheckWareHouse", at = @At("RETURN"), cancellable = true, remap = false)
+    private void advancedcolonies$autoAssignWarehouseIfMissing(final CallbackInfoReturnable<IWareHouse> cir) {
+        if (cir.getReturnValue() == null && this.job != null) {
+            final IWareHouse assigned = MultiWarehouseLogisticsHelper.tryImmediateAutoAssignCourier(this.job);
+            if (assigned != null) {
+                cir.setReturnValue(assigned);
+            }
+        }
+    }
+
+    @Redirect(
+            method = "dump",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcom/minecolonies/core/entity/ai/workers/service/EntityAIWorkDeliveryman;getAndCheckWareHouse()Lcom/minecolonies/api/colony/buildings/workerbuildings/IWareHouse;"
+            ),
+            remap = false
+    )
+    private IWareHouse advancedcolonies$resolveBestDumpWarehouse(final EntityAIWorkDeliveryman self) {
+        return DeliverymanLogisticsOptimizer.resolveBestDumpWarehouse(this.job, this.worker);
+    }
 
     @Redirect(
             method = "prepareDelivery",

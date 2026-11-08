@@ -55,7 +55,7 @@ See exactly what your citizens are thinking, building, and where they are walkin
 * **Miner & Quarrier**: Instant Cobblestone sealing for underground water, lava, and air pockets to prevent flooded shafts.
 * **Farmer & Planter**: Fixed outward spiral field scanning, crop survival fixes, right-click harvest scaling, and **Multi-Season Crop Rotation** per Farm Field.
 * **Lumberjack**: Fixed downward stump detection for floating **Mangrove Propagules** and faster timber harvesting.
-* **Deliveryman & Warehouse**: Street-grouped batch deliveries/pickups and multi-warehouse courier assignment.
+* **Deliveryman & Multi-Warehouse Logistics**: Fair proportional auto-hiring & courier rebalancing across multiple Warehouses, single-click direct Courier reassignment between Warehouses in the UI, cross-warehouse request-chain loop & double-count protection, stock-completeness & free-rack suitability routing, idle courier cross-warehouse rescue, overflow inventory dumping into secondary Warehouses when a primary Warehouse is full, and chained hut pickups + up to 12 parallel same-destination deliveries.
 * **Smelter, Cook & Kitchen**: Skill- and building-level-scaled furnace smelting speed and fuel efficiency, **non-blocking Out-of-Order Dining Hall customer pool** (drive-by serving & automatic stuck-customer bypass so one unreachable citizen never blocks the restaurant), and instant citizen dining.
 * **Enchanter**: Batch Ancient Tome/Book requests, building-level mana caps, and autonomous daily XP collection.
 * **Concrete Mixer**: High-speed batch powder placement and cured concrete harvesting.
