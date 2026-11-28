@@ -7,6 +7,7 @@ import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.colony.buildings.ICommonBuilding;
 import com.minecolonies.api.colony.buildings.views.IBuildingView;
 import com.minecolonies.api.colony.buildings.workerbuildings.IWareHouse;
+import com.minecolonies.api.colony.jobs.ModJobs;
 import com.minecolonies.api.colony.requestsystem.location.ILocation;
 import com.minecolonies.api.colony.requestsystem.manager.IRequestManager;
 import com.minecolonies.api.colony.requestsystem.request.IRequest;
@@ -252,7 +253,7 @@ public final class MultiWarehouseLogisticsHelper {
     private static boolean canWarehouseAutoHire(final IBuilding warehouseBuilding, final CourierAssignmentModule module) {
         return warehouseBuilding.getBuildingLevel() > 0
                 && !module.isFull()
-                && BuildingUtils.canAutoHire(warehouseBuilding, module.getHiringMode(), module.getJobEntry());
+                && BuildingUtils.canAutoHire(warehouseBuilding, module.getHiringMode(), ModJobs.delivery.get());
     }
 
     @Nullable
@@ -344,7 +345,7 @@ public final class MultiWarehouseLogisticsHelper {
                 continue;
             }
             final CourierAssignmentModule donorModule = otherWarehouse.getModule(BuildingModules.WAREHOUSE_COURIERS);
-            if (donorModule == null || !BuildingUtils.canAutoHire(otherWarehouse, donorModule.getHiringMode(), donorModule.getJobEntry())) {
+            if (donorModule == null || !BuildingUtils.canAutoHire(otherWarehouse, donorModule.getHiringMode(), ModJobs.delivery.get())) {
                 continue;
             }
 
